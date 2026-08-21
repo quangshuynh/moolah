@@ -153,8 +153,3 @@ interface.
 -   Salary conversions use fixed assumptions and may differ from an
     employer's actual payroll schedule.
 -   Monetary results are displayed to two decimal places.
-
-## License
-
-No license is specified. Add a license before distributing the project
-if you want to define how others may use, modify, or redistribute it.

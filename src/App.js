@@ -22,6 +22,7 @@ function App() {
   ]);
   const [annualSalary, setAnnualSalary] = useState("");
   const [result, setResult] = useState(null);
+  const [dateErrors, setDateErrors] = useState([]);
   const [customTimeValue, setCustomTimeValue] = useState("");
   const [customTimeUnit, setCustomTimeUnit] = useState("seconds");
   const [incomeInterval, setIncomeInterval] = useState("weekly"); 
@@ -93,10 +94,19 @@ function App() {
     const newJobs = [...jobs];
     newJobs.splice(index, 1);
     setJobs(newJobs);
+    setDateErrors(errors => errors.filter((_, errorIndex) => errorIndex !== index));
   };
 
   const handleJobSubmit = (e) => {
     e.preventDefault();
+    const errors = jobs.map(job => !job.showDateRange ? '' :
+      !job.startDate || !job.endDate ? 'Enter both start and end dates.' :
+      job.endDate < job.startDate ? 'End date must be on or after start date.' : '');
+    setDateErrors(errors);
+    if (errors.some(Boolean)) {
+      setResult(null);
+      return;
+    }
     let totalIncome = 0;
     const jobIncomes = jobs.map(job => {
       const wage = parseFloat(job.hourlyWage || 0);
@@ -348,6 +358,7 @@ function App() {
               </button>
               {job.showDateRange && (
                 <div className="date-range">
+                    {dateErrors[index] && <p role="alert">{job.jobName}: {dateErrors[index]}</p>}
                   <div className="input-group">
                     <label>Start Date:</label>
                     <input 

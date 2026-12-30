@@ -114,16 +114,17 @@ function App() {
       if (job.showDateRange && job.startDate && job.endDate) {
         const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
         let count = 0;
-        let currentDate = new Date(job.startDate);
+        // Date inputs represent calendar days. Keep weekday lookup and iteration in UTC.
+        const currentDate = new Date(job.startDate);
         const end = new Date(job.endDate);
         while (currentDate <= end) {
-          const dayName = dayNames[currentDate.getDay()];
+          const dayName = dayNames[currentDate.getUTCDay()];
           if (!job.excludedDays || !job.excludedDays.includes(dayName)) {
             count++;
           }
-          currentDate.setDate(currentDate.getDate() + 1);
+          currentDate.setUTCDate(currentDate.getUTCDate() + 1);
         }
-        income = wage * count * parseFloat(job.hoursWorked || 0);
+        income = wage * count * parseFloat(job.hoursPerDay || 0);
       } else {
         if (job.daysWorked) {
           income = wage * parseFloat(job.daysWorked) * parseFloat(job.hoursWorked || 0);
